@@ -1,0 +1,58 @@
+#include <iostream>
+#include <string>
+#include <cmath>
+using namespace std;
+
+class Fraction {
+    public:
+        Fraction(int numerator, int denominator);
+        string toString();
+        double toDouble();
+    private:
+        int numerator;
+        int denominator;
+};
+
+Fraction::Fraction(int numerator, int denominator) {
+    this -> numerator = numerator;
+    this -> denominator = denominator;
+}
+
+double Fraction::toDouble() {
+    return (double)numerator / denominator;
+}
+
+string Fraction::toString() {
+    bool neg = (numerator < 0) ^ (denominator < 0);
+    int numer = abs(numerator), denom = abs(denominator);
+    int whole = numer / denom, remain = numer % denom;
+
+    string res = (neg ? "-" : "");
+    if (whole == 0 && remain == 0) return "0";
+
+    if (whole != 0) {
+        res += to_string(whole);
+        if (remain != 0) res += " " + to_string(remain) + "/" + to_string(denom);
+    }
+    else {
+        res += to_string(remain) + "/" + to_string(denom);
+    }
+    
+    return res;
+}
+
+int main(void) {
+    int num, den;
+    
+    string input = "";
+    getline(cin, input);
+
+    size_t slash_pos = input.find('/');
+    num = stoi(input.substr(0, slash_pos));
+    den = stoi(input.substr(slash_pos + 1));
+
+    Fraction fraction(num, den);
+    cout << fraction.toString() << " is " << fraction.toDouble() << " in decimal" << endl;
+
+    return 0;
+}
